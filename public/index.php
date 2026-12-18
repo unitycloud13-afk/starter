@@ -2,7 +2,8 @@
 // №67: заполните $tickets результатом SELECT из tickets по id DESC.
 // №68, участник C: добавьте фильтр GET status. Пустое значение означает все записи.
 // Разрешённые непустые значения: new, in_progress, done. Остальные отклоните с кодом 400.
-$tickets = [];
+$stmt = $pdo->query('SELECT id, title, room, status FROM tickets ORDER BY id DESC')
+$tickets = $stmt->fetchAll();
 ?>
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Заявки кабинета</title>
 <link rel="stylesheet" href="style.css"></head><body><main>

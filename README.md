@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Заявки кабинета. Самостоятельная работа №67 и №68
 
 Это каркас с заданиями TODO. Список, сохранение, карточку, статусы и фильтр пишут студенты.
@@ -71,3 +72,6 @@ HTML-атрибуты required и maxlength не заменяют проверк
 
 Справка SQLite PDO: https://www.php.net/manual/en/ref.pdo-sqlite.php.
 Справка встроенного сервера: https://www.php.net/manual/ru/features.commandline.webserver.php.
+=======
+# starter
+>>>>>>> 372e12d59a2bfdecc5a2956eb291f3f0aa086061

@@ -1,12 +1,32 @@
 <?php require __DIR__ . '/../app/init.php';
 $errors = [];
 $values = ['title' => '', 'description' => '', 'room' => ''];
-// №67, второй спринт. Реализуйте POST до вывода HTML:
-// 1. Вызовите require_csrf(). Убедитесь, что три входных значения являются строками.
-// 2. Сохраните trim-значения в $values. Проверьте длины через text_length().
-// 3. При ошибках добавьте сообщения в $errors. Запись создавать нельзя.
-// 4. При успехе выполните подготовленный INSERT с параметрами.
-// 5. Выполните header('Location: index.php'); затем exit;
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    require_csrf();
+
+    foreach (['title', 'description', 'room'] as $field) {
+        $input = $_POST[$field] ?? null;
+        if (!is_string($input)) {
+            $errors[] = 'Некорректные данные формы.';
+            $input = '';
+        }
+        $values[$field] = trim($input);
+    }
+
+    $rules = [
+        'title' => ['Тема', 80],
+        'description' => ['Описание', 1000],
+        'room' => ['Кабинет', 20],
+    ];
+    foreach ($rules as $field => [$label, $max]) {
+        $length = text_length($values[$field]);
+        if ($length < 1 || $length > $max) {
+            $errors[] = $label . ': от 1 до ' . $max . ' символов.';
+        }
+    }
+
+    // Здесь Шмелев добавит сохранение: if (!$errors) { INSERT, redirect, exit }
+}
 ?>
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Создать заявку</title>
 <link rel="stylesheet" href="style.css"></head><body><main><h1>Создать заявку</h1>
